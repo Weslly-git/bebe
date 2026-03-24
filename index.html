@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Otro Mes Contigo 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom, #0b1d3a, #000814);
+    color:white;
+}
+
+/* Fondo estrellas */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* Luna */
+.moon{
+    position:absolute;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    background: radial-gradient(circle, #fff, #ddd);
+    border-radius:50%;
+    box-shadow:0 0 60px #ffffffaa;
+}
+
+/* Contenedor */
+.container{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Carta */
+.card{
+    width:320px;
+    padding:30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+    text-align:center;
+    transform: scale(0);
+    animation: aparecer 1.5s ease forwards;
+}
+
+@keyframes aparecer{
+    to{ transform: scale(1); }
+}
+
+/* Título */
+h1{
+    font-size:28px;
+    margin-bottom:15px;
+    color:#ffccd5;
+}
+
+/* Texto animado */
+.text{
+    font-size:15px;
+    line-height:1.5;
+    min-height:100px;
+}
+
+/* Botón */
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff758f;
+    transform:scale(1.1);
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="moon"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>💖 Otro mes contigo 💖</h1>
+        <div class="text" id="text"></div>
+        <button onclick="mostrarMensaje()">Presiona 💕</button>
+    </div>
+</div>
+
+<script>
+// 🌟 Estrellas animadas
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<150;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*2
+    });
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(star=>{
+        ctx.fillRect(star.x, star.y, star.size, star.size);
+        star.y += 0.2;
+        if(star.y > canvas.height) star.y = 0;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ✍️ Texto que se escribe solo
+const mensaje = "feliz 2 meses mi bebe tu niño lo tenes con una gran felicidad aaaatyyy te va va dar tanto beshito que no vas aguantar tanto\n mi niña bella voy estarte acurrucado amor darte beshito amor dandote beshito y estarte felicitante por todo quiero premiarte a beshito y a consentirrte mucho muaaaakkkk.\n ando super feliz por que es 24 un 24 pude ser el novio y ayyyyyy por eso aprecio tanto esa fecha tan espectacular muaaakkkkk beshito amor shiiiii.\n no vamoas a csar oquey y etarte dandoi mucho beshito enesa carita bella muaaaakkkkk 💖";
+
+let i=0;
+
+function mostrarMensaje(){
+    let intervalo = setInterval(()=>{
+        document.getElementById("text").innerHTML += mensaje[i];
+        i++;
+        if(i >= mensaje.length) clearInterval(intervalo);
+    },50);
+}
+
+// ❤️ Corazones
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>
